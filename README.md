@@ -258,7 +258,7 @@ The automated test suite also runs a 20-way race on every push (see [Testing and
 
 ## API reference
 
-Interactive documentation is available at `/docs` (Swagger UI). The full list of endpoints:
+Interactive documentation for all 20 endpoints is available at /docs (Swagger UI), including request bodies, responses and which role may call each one:
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -485,7 +485,6 @@ medislot/
 
 Honest notes on what this project does not do yet:
 
-- **Swagger covers the original endpoints.** The newer endpoints (`/api/meta`, doctor details, `/api/auth/me`, `/api/portal/*`, `/api/admin/*`) are listed in the table above but not yet in the Swagger definition.
 - **No email or SMS notifications**, and no rescheduling or doctor-side cancellation yet.
 - **Access tokens are kept in `localStorage`.** That is simple and common for demos, but vulnerable if the site ever had a cross-site scripting bug. HttpOnly cookies with CSRF protection would be safer. There are also no refresh tokens, password reset or email verification.
 - **Automated tests cover the backend.** The frontend is linted, type-checked and built in CI, but has no component or end-to-end tests yet (Playwright would be the next step).

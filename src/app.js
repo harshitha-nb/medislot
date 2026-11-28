@@ -11,7 +11,14 @@ app.set('trust proxy', 1);                     // needed behind Render's proxy
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(cors());
 app.use(express.json());
-app.use('/docs', swaggerUi.serve, swaggerUi.setup(require('./openapi')));
+app.use(
+  '/docs',
+  swaggerUi.serve,
+  swaggerUi.setup(require('./openapi'), {
+    customSiteTitle: 'MediSlot API docs',
+    swaggerOptions: { persistAuthorization: true },
+  }),
+);
 
 // Rate limiting is only switched on in production (RATE_LIMIT=on),
 // so your local load tests and concurrency test are not blocked.
